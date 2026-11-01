@@ -91,7 +91,7 @@ class CoreHelper
             if ($rule !== false) {
                 foreach ($rule as $v) {
                     $v = trim($v);
-                    if (preg_match('|^([^\t]*)[\t]+(.*)$|', $v, $m)) {
+                    if ((bool) preg_match('|^([^\t]*)[\t]+(.*)$|', $v, $m)) {
                         $this->smilies_list[] = [
                             'code'       => $m[1],
                             'name'       => $m[2],
@@ -120,7 +120,7 @@ class CoreHelper
         if (is_writable($this->smilies_desc_file) || !file_exists($this->smilies_desc_file)) {
             try {
                 $fp = @fopen($this->smilies_desc_file, 'wb');
-                if (!$fp) {
+                if ($fp === false) {
                     throw new Exception('tocatch');
                 }
 
@@ -151,7 +151,7 @@ class CoreHelper
     {
         $config = [];
         foreach ($smilies as $smily) {
-            if ($smily['onSmilebar']) {
+            if ((bool) $smily['onSmilebar']) {
                 $config[] = $smily['code'];
             }
         }
@@ -225,7 +225,7 @@ class CoreHelper
             $this->filemanager = new Manager($this->smilies_path, $this->smilies_base_url);
             $this->filemanager->getDir();
             foreach ($this->filemanager->getFiles() as $file) {
-                if ($file->basename && $file->basename !== $this->smilies_file_name) {
+                if ($file->basename !== '' && $file->basename !== $this->smilies_file_name) {
                     // @phpstan-ignore array.invalidKey
                     $this->files_list[$file->basename] = [$file->basename => 'name',  $file->file_url => 'url', $file->type => 'type'];
 

@@ -146,7 +146,7 @@ class Manage
                 $upfile = $_FILES['upfile'];
                 Files::uploadStatus($upfile);
                 $file = $coreHelper->uploadSmile($upfile['tmp_name'], $upfile['name']);
-                if ($file) {
+                if ($file !== null) {
                     App::backend()->notices()->addSuccessNotice(sprintf(__('The image <em>%s</em> has been successfully uploaded.'), Html::escapeHTML($upfile['name'])));
                     My::redirect();
                 } else {

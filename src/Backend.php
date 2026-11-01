@@ -47,7 +47,7 @@ class Backend
         App::behavior()->addBehavior('adminAfterUserCreate', BackendBehaviors::setSmiliesDisplayUser(...));
         App::behavior()->addBehavior('adminAfterUserUpdate', BackendBehaviors::setSmiliesDisplayUser(...));
 
-        if (App::auth()->prefs()->get('interface')->getBool('smilies_editor_admin')) {
+        if (App::auth()->prefs()->get('interface')->getBool('smilies_editor_admin', false)) {
             App::behavior()->addBehavior('adminPostHeaders', BackendBehaviors::adminPostHeaders(...));
             App::behavior()->addBehavior('adminPageHeaders', BackendBehaviors::adminPostHeaders(...));
             App::behavior()->addBehavior('adminRelatedHeaders', BackendBehaviors::adminPostHeaders(...));
