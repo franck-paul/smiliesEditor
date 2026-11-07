@@ -1,11 +1,11 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="smiliesEditor">
     <name>smiliesEditor</name>
-    <version>8.0</version>
+    <version>8.1</version>
     <author>Osku and contributors</author>
     <desc>Smilies Editor</desc>
-    <date>2026-08-03T10:10:40+0200</date>
-    <file>https://github.com/franck-paul/smiliesEditor/releases/download/8.0/plugin-smiliesEditor-8.0.zip</file>
+    <date>2026-11-07T17:06:38+0100</date>
+    <file>https://github.com/franck-paul/smiliesEditor/releases/download/8.1/plugin-smiliesEditor-8.1.zip</file>
     <da:dcmin>2.39</da:dcmin>
     <da:details>https://dotclear.org/plugin/detail/smiliesEditor</da:details>
     <da:support>https://github.com/franck-paul/smiliesEditor</da:support>
