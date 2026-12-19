@@ -25,7 +25,15 @@ dotclear.ready(() => {
       });
   });
 
-  $('#smilies-list').sortable({ handle: '.handle' });
+  $('#smilies-list').sortable(
+    {
+      handle: '.handle',
+      update() {
+        // Form is dirty now
+        document.getElementById('smilies-form')?.classList.add('dirty');
+      }
+    }
+  );
   $('#saveorder').on('click', () => {
     const order = [];
     $('#smilies-list tr td input.position').each(function () {

@@ -423,7 +423,8 @@ class Manage
             'confirm_image_delete' => sprintf(__('Are you sure you want to remove these %s ?'), 'images'),
         ]) .
         My::jsLoad('_smilies.js') .
-        My::cssLoad('admin.css');
+        My::cssLoad('admin.css') .
+        App::backend()->page()->jsConfirmClose('form_smilies_options', 'smilies-form', 'add-smiley-form');
 
         App::backend()->page()->openModule(My::name(), $head);
 
