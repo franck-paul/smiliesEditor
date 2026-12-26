@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\smiliesEditor;
@@ -54,6 +55,7 @@ class Install
 
             if (!App::auth()->prefs()->get('interface')->prefExists('smilies_editor_admin', true)) {
                 // Migrate old option if possible
+                // @phpstan-ignore method.deprecated (waiting for removal of this method)
                 $format = App::auth()->getOption('smilies_editor_admin') ?? false;
                 App::auth()->prefs()->get('interface')->put(
                     'smilies_editor_admin',
